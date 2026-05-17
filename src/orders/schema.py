@@ -1,5 +1,5 @@
-"""Order request/response schemas — Pydantic models."""
-from pydantic import BaseModel, validator  # @validator removed in pydantic v2!
+"""Order request/response schemas — Pydantic models (v1 compatible)."""
+from pydantic import BaseModel, field_validator
 
 
 class OrderItemSchema(BaseModel):
@@ -7,14 +7,14 @@ class OrderItemSchema(BaseModel):
     quantity: int
     unit_price: float
 
-    @validator("quantity")  # Pydantic v1 style — PydanticUserError in v2
+    @field_validator("quantity")
     @classmethod
     def quantity_must_be_positive(cls, v):
         if v <= 0:
             raise ValueError("Quantity must be positive")
         return v
 
-    @validator("unit_price")
+    @field_validator("unit_price")
     @classmethod
     def price_must_be_positive(cls, v):
         if v <= 0:
